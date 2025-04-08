@@ -12,6 +12,7 @@ from ..lib.utils import request, traceback_error
 from .base import Base
 from .genai import GenAI
 from .languages import google, gemini
+from security import safe_command
 
 
 load_translations()
@@ -149,8 +150,7 @@ class GoogleTranslate(Base):
                 from subprocess import STARTUPINFO, STARTF_USESHOWWINDOW
                 startupinfo = STARTUPINFO()
                 startupinfo.dwFlags |= STARTF_USESHOWWINDOW
-            process = Popen(
-                command, stdout=PIPE, stderr=PIPE, universal_newlines=True,
+            process = safe_command.run(Popen, command, stdout=PIPE, stderr=PIPE, universal_newlines=True,
                 startupinfo=startupinfo)
         except Exception:
             if silence:
