@@ -1,6 +1,5 @@
 import re
 import json
-import random
 import hashlib
 
 from .. import _z
@@ -8,6 +7,7 @@ from ..lib.exception import BadApiKeyFormat
 
 from .base import Base
 from .languages import baidu
+import secrets
 
 
 load_translations()
@@ -31,7 +31,7 @@ class BaiduTranslate(Base):
         except Exception:
             raise BadApiKeyFormat(self.api_key_error_message())
 
-        salt = random.randint(32768, 65536)
+        salt = secrets.SystemRandom().randint(32768, 65536)
         sign_str = app_id + text + str(salt) + app_key
         sign = hashlib.md5(sign_str.encode('utf-8')).hexdigest()
 
