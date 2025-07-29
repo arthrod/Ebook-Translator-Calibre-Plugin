@@ -7,6 +7,7 @@ from ..lib.utils import is_str
 
 from . import builtin_engines
 from .base import Base
+import lxml.etree
 
 
 load_translations()
@@ -131,7 +132,7 @@ class CustomTranslate(Base):
             response = json.loads(response)
         except Exception:
             try:
-                response = etree.fromstring(response)
+                response = etree.fromstring(response, parser=lxml.etree.XMLParser(resolve_entities=False))
             except Exception:
                 return response
         result = eval(self.response, {"response": response})
