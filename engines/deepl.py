@@ -1,11 +1,11 @@
 import json
 import time
-import random
 
 from ..lib.utils import request
 
 from .base import Base
 from .languages import deepl
+import secrets
 
 
 load_translations()
@@ -75,7 +75,7 @@ class DeeplFreeTranslate(Base):
     def _vars(self, text):
         # t.forEach((e => r += (e.match(/[i]/g) || []).length)),
         # a.timestamp = o - o % r + r;
-        uid = random.randint(1000000000, 9999999999)
+        uid = secrets.SystemRandom().randint(1000000000, 9999999999)
         count_i = text.count('i')
         ts = int(time.time() * 1000)
         if count_i > 0:
